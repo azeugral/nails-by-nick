@@ -12,8 +12,7 @@ var FILAS={
   c:[['c1','Relíquias góticas'],['c2','Sukuna, de Jujutsu Kaisen'],['c3','Ankh e estrelas douradas']],
   d:[['d1','Magnético cereja'],['d2','Ghostface e respingos'],['d3','Francesinha vermelha com filete dourado']]
 };
-var TODAS=[];[0,1,2].forEach(function(i){['c','e','d'].forEach(function(k){TODAS.push(FILAS[k][i])})});
-var palco=$('#palco'),quadros=$$('.quadro'),estreito=matchMedia('(max-width:900px) and (orientation:portrait)'),passo=0,tm=0,visivel=true;
+var palco=$('#palco'),quadros=$$('.quadro'),passo=0,tm=0,visivel=true;
 function troca(q,foto,atraso){
   var img=new Image();img.src='img/h/'+foto[0]+(innerWidth<=700?'m':'')+'.webp';
   img.decode().then(function(){
@@ -27,11 +26,10 @@ function troca(q,foto,atraso){
 }
 function avanca(){
   passo++;
-  if(estreito.matches)troca(quadros[1],TODAS[passo%TODAS.length],0);
-  else quadros.forEach(function(q,i){troca(q,FILAS[q.dataset.k][passo%3],i*220)});
+  quadros.forEach(function(q,i){troca(q,FILAS[q.dataset.k][passo%3],i*220)});
   agenda();
 }
-function agenda(){clearTimeout(tm);if(!calmo&&visivel&&!document.hidden&&!$('#luz').open)tm=setTimeout(avanca,estreito.matches?3600:4600)}
+function agenda(){clearTimeout(tm);if(!calmo&&visivel&&!document.hidden&&!$('#luz').open)tm=setTimeout(avanca,4600)}
 document.addEventListener('visibilitychange',agenda);
 new IntersectionObserver(function(es){visivel=es[0].isIntersecting;agenda()}).observe(palco);
 $('#luz').addEventListener('close',agenda);
