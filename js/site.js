@@ -73,6 +73,6 @@ $('#form').addEventListener('submit',function(e){
 
 if('IntersectionObserver' in window&&!calmo){
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visto');io.unobserve(x.target)}})},{rootMargin:'0px 0px -5% 0px'});
-  $$('section h2,.sub,.servicos li,.falas li,.sobre,.passos li').forEach(function(el){el.classList.add('sobe');io.observe(el)});
+  $$('section h2,.sub,.servicos li,.falas li,.sobre,.passos li,.universo li,.formatos li,.cuidados li,.perguntas').forEach(function(el){el.classList.add('sobe');io.observe(el)});
 }
 })();
