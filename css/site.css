@@ -154,15 +154,15 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
   .a{position:absolute;width:var(--s);animation:nasce .9s cubic-bezier(.16,.84,.32,1) both,boia var(--t,6s) ease-in-out infinite alternate;animation-delay:var(--d),calc(var(--d) + .9s)}
   .a img{width:100%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6)) brightness(1.08)}
   /* posições presas ao quadro do meio, em pares espelhados */
-  .a-cruz{--s:calc(var(--w) * .2);--d:.3s;left:calc(50% - var(--w) * .66);top:calc(50% - var(--m) - var(--w) * .15)}
-  .a-ankh{--s:calc(var(--w) * .18);--d:.38s;--t:7s;right:calc(50% - var(--w) * .66);top:calc(50% - var(--m) - var(--w) * .15)}
-  .a-brilho{--s:calc(var(--w) * .26);--d:.62s;--t:5s;left:calc(50% - var(--w) * .71);top:calc(50% - var(--w) * .12)}
-  .a-estrela{--s:calc(var(--w) * .26);--d:.7s;--t:5.6s;right:calc(50% - var(--w) * .71);top:calc(50% - var(--w) * .12)}
-  .a-esmalte{--s:calc(var(--w) * .19);--d:.46s;--t:6.6s;left:calc(50% - var(--w) * .67);top:calc(50% + var(--m) - var(--w) * .28);rotate:-12deg}
-  .a-unha{--s:calc(var(--w) * .12);--d:.54s;--t:5.4s;right:calc(50% - var(--w) * .65);top:calc(50% + var(--m) - var(--w) * .3);rotate:14deg}
-  .a-perolas{--s:calc(var(--w) * .2);--d:.5s;--t:7.4s;left:calc(50% - var(--w) * .1);top:calc(50% - var(--m) - var(--w) * .11)}
-  .a-anel{--s:calc(var(--w) * .27);--d:.58s;--t:6.2s;left:calc(50% - var(--w) * .34);top:calc(50% + var(--m) - var(--w) * .12)}
-  .a-coracao{--s:calc(var(--w) * .21);--d:.66s;--t:5.8s;left:calc(50% + var(--w) * .14);top:calc(50% + var(--m) - var(--w) * .13)}
+  .a-cruz{--s:calc(var(--w) * 0.260);--d:.3s;left:calc(50% - var(--w) * .66);top:calc(50% - var(--m) - var(--w) * .15)}
+  .a-ankh{--s:calc(var(--w) * 0.234);--d:.38s;--t:7s;right:calc(50% - var(--w) * .66);top:calc(50% - var(--m) - var(--w) * .15)}
+  .a-brilho{--s:calc(var(--w) * 0.338);--d:.62s;--t:5s;left:calc(50% - var(--w) * .71);top:calc(50% - var(--w) * .12)}
+  .a-estrela{--s:calc(var(--w) * 0.338);--d:.7s;--t:5.6s;right:calc(50% - var(--w) * .71);top:calc(50% - var(--w) * .12)}
+  .a-esmalte{--s:calc(var(--w) * 0.247);--d:.46s;--t:6.6s;left:calc(50% - var(--w) * .67);top:calc(50% + var(--m) - var(--w) * .28);rotate:-12deg}
+  .a-unha{--s:calc(var(--w) * 0.156);--d:.54s;--t:5.4s;right:calc(50% - var(--w) * .65);top:calc(50% + var(--m) - var(--w) * .3);rotate:14deg}
+  .a-perolas{--s:calc(var(--w) * 0.260);--d:.5s;--t:7.4s;left:calc(50% - var(--w) * .1);top:calc(50% - var(--m) - var(--w) * .11)}
+  .a-anel{--s:calc(var(--w) * 0.351);--d:.58s;--t:6.2s;left:calc(50% - var(--w) * .34);top:calc(50% + var(--m) - var(--w) * .12)}
+  .a-coracao{--s:calc(var(--w) * 0.273);--d:.66s;--t:5.8s;left:calc(50% + var(--w) * .14);top:calc(50% + var(--m) - var(--w) * .13)}
   .fita{display:flex;justify-content:center;margin:12px auto 0;max-width:380px;border-block:1px solid var(--linha)}
   .fita li{flex:auto;font-size:12px;font-weight:600;padding:7px 4px;white-space:nowrap}
   .fita li+li{border-left:1px solid var(--linha)}
@@ -230,3 +230,28 @@ section{position:relative}
 @media(prefers-reduced-motion:reduce){.flu,.faixa>div{animation:none}}
 @media(min-width:1341px){.flu{width:84px;height:96px;object-fit:contain}.flu-e{left:calc(-1 * min(90px,(100vw - 1180px) / 2 - 4px))}.flu-d{right:calc(-1 * min(90px,(100vw - 1180px) / 2 - 4px))}}
 main{overflow-x:clip}
+
+/* adesivos: recortes de revista */
+.orno img{height:88px;rotate:-6deg}
+.flu{height:150px}
+@media(min-width:1341px){.flu{width:150px;height:150px}.flu-e{left:calc(-1 * min(150px,(100vw - 1180px) / 2 - 4px))}.flu-d{right:calc(-1 * min(150px,(100vw - 1180px) / 2 - 4px))}}
+@media(max-width:1340px){.flu{height:120px}}
+@media(max-width:600px){.flu{height:82px;top:48px}.flu-e{left:4px}.flu-d{right:4px}.orno img{height:74px}.orno::before,.orno::after{width:30px}}
+.faixa img{height:52px;rotate:7deg}
+.faixa span+img+span+img{rotate:-7deg}
+.faixa span{padding-inline:16px}
+.cuidados img,.servicos li>img{height:104px;max-width:100%;object-fit:contain;rotate:-4deg}
+.cuidados li:nth-child(even) img,.servicos li:nth-child(even)>img{rotate:4deg}
+.formatos img{height:180px;max-width:100%;object-fit:contain;rotate:-3deg}
+.formatos li:nth-child(even) img{rotate:3deg}
+.monte{gap:0}
+.monte img{height:clamp(68px,13vw,150px);max-width:24%;object-fit:contain;margin-inline:-1.2%;rotate:-8deg}
+.monte img:nth-child(even){rotate:7deg;translate:0 -10px}
+.monte img:nth-child(3){height:clamp(88px,17vw,190px);position:relative}
+.artes img{width:100%;height:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}
+@media(max-width:760px){.formatos img{height:128px}.cuidados img,.servicos li>img{height:92px}}
+/* tablet em pé: os de baixo sobem para não cobrir o nome */
+@media(min-width:601px) and (max-width:900px) and (orientation:portrait){
+  .artes .a-anel,.artes .a-coracao{top:calc(50% + var(--m) - var(--w) * .3)}
+  .artes .a-esmalte,.artes .a-unha{top:calc(50% + var(--m) - var(--w) * .46)}
+}
