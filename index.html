@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0a0c14">
 <link rel="icon" href="img/fav.png"><link rel="apple-touch-icon" href="img/apple.png">
 <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/n/jack1.webp" as="image"><link rel="preload" href="img/n/jack2.webp" as="image"><link rel="preload" href="img/n/jack3.webp" as="image"><link rel="preload" href="img/n/jack4.webp" as="image">
+<link rel="preload" href="img/h/c1m.webp" as="image" media="(max-width:700px)"><link rel="preload" href="img/h/c1.webp" as="image" media="(min-width:701px)">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -23,11 +23,15 @@
 
 <header class="hero" id="inicio">
   <div class="palco" id="palco">
-    <div class="lampada" aria-hidden="true"></div>
-    <div class="unhas" id="unhas" role="img" aria-label="Quatro unhas pintadas por Nick"></div>
-  </div>
-  <div class="colecoes" role="group" aria-label="Escolher o conjunto" id="colecoes">
-    <button type="button" class="on">Jack e Sally</button><button type="button">Relíquias</button><button type="button">Magnético</button><button type="button">Sukuna</button>
+    <button type="button" class="mold quadro lado" data-k="e" data-g="img/h/e1.webp" data-t="Jack e Sally" aria-label="Ampliar: Jack e Sally">
+      <span class="vidro"><picture><source media="(max-width:700px)" srcset="img/h/e1m.webp"><img src="img/h/e1.webp" width="1200" height="1500" alt="Jack e Sally"></picture></span>
+    </button>
+    <button type="button" class="mold quadro meio" data-k="c" data-g="img/h/c1.webp" data-t="Relíquias góticas" aria-label="Ampliar: Relíquias góticas">
+      <span class="vidro"><picture><source media="(max-width:700px)" srcset="img/h/c1m.webp"><img src="img/h/c1.webp" width="1200" height="1500" alt="Relíquias góticas"></picture></span>
+    </button>
+    <button type="button" class="mold quadro lado" data-k="d" data-g="img/h/d1.webp" data-t="Magnético cereja" aria-label="Ampliar: Magnético cereja">
+      <span class="vidro"><picture><source media="(max-width:700px)" srcset="img/h/d1m.webp"><img src="img/h/d1.webp" width="1200" height="1500" alt="Magnético cereja"></picture></span>
+    </button>
   </div>
   <div class="base">
     <h1>Nails by&nbsp;Nick</h1>

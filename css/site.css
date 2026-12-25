@@ -17,26 +17,21 @@ button{cursor:pointer;background:none;border:0}
 .topo.rolou .marca{display:block}
 @media(max-width:760px){.topo{gap:18px}.topo a{font-size:13px}.topo div{gap:14px}}
 
-/* hero: a luminária da mesa acende e as unhas são pintadas uma a uma */
-.hero{height:100vh;height:100svh;min-height:540px;display:flex;flex-direction:column;align-items:center;padding:56px 16px 22px;text-align:center}
-.palco{position:relative;flex:1;min-height:0;width:100%;max-width:1080px;container-type:size}
-.lampada{position:absolute;left:50%;top:2%;width:min(74%,560px);height:12px;margin-left:calc(min(74%,560px)/-2);border-radius:4px;background:#f6f9ff;box-shadow:0 0 18px 4px rgba(214,228,255,.75),0 0 70px 18px rgba(150,180,255,.3);animation:acende .7s steps(1) both}
-.lampada::after{content:"";position:absolute;left:-12%;right:-12%;top:12px;height:88cqh;background:linear-gradient(rgba(186,206,255,.17),rgba(186,206,255,0) 82%);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);pointer-events:none}
-@keyframes acende{0%{opacity:0}18%{opacity:1}30%{opacity:.15}48%{opacity:1}62%{opacity:.5}100%{opacity:1}}
-.unhas{position:absolute;inset:7% 0 0;display:flex;align-items:center;justify-content:center;gap:min(4.2cqw,46px)}
-.unha{position:relative;flex:none;height:min(84cqh,44cqw,560px);aspect-ratio:.5;transform:translateY(5%)}
-.unha:nth-child(2),.unha:nth-child(3){transform:translateY(-5%)}
-.unha>*{position:absolute;inset:0;width:100%;height:100%}
-.unha img{object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,0,0,.6))}
-.unha img.nova{clip-path:ellipse(75% 0% at 50% 0);animation:pinta 1.05s cubic-bezier(.45,.05,.25,1) forwards;animation-delay:calc(var(--i)*.14s + var(--d))}
-@keyframes pinta{from{clip-path:ellipse(75% 0% at 50% 0)}to{clip-path:ellipse(150% 135% at 50% 0)}}
-.unha i{background:#b98a90;opacity:.34;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.unha b{-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;overflow:hidden;pointer-events:none}
-.unha b::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.55) 49%,rgba(255,255,255,.12) 53%,transparent 60%);transform:translateX(-70%);animation:brilho .9s var(--e) forwards;animation-delay:calc(var(--i)*.14s + var(--d) + .75s)}
-@keyframes brilho{to{transform:translateX(70%)}}
-.colecoes{flex:none;display:flex;justify-content:center;gap:clamp(14px,3vw,34px);margin-top:6px}
-.colecoes button{font-size:13px;color:var(--mudo);padding:8px 0;border-bottom:1px solid transparent;transition:color var(--e),border-color var(--e);white-space:nowrap}
-.colecoes button.on{color:var(--osso);border-color:var(--verm)}
+/* hero: três quadros com as fotos dela; a troca entra com uma passada de luz */
+.hero{height:100vh;height:100svh;min-height:540px;display:flex;flex-direction:column;align-items:center;padding:64px 16px 22px;text-align:center}
+.palco{flex:1;min-height:0;width:100%;max-width:1220px;display:flex;align-items:center;justify-content:center;gap:var(--g);container-type:size;--g:clamp(10px,1.8vw,26px)}
+.quadro{flex:none;--w:min(calc((100cqh - 4px) * .8),calc((100cqw - 2 * var(--g)) / 2.68));animation:surge .9s cubic-bezier(.16,.84,.32,1) both}
+button.mold.quadro{width:var(--w)}
+button.mold.quadro.lado{width:calc(var(--w) * .84)}
+.quadro.lado{animation-delay:.18s}
+@keyframes surge{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.vidro{display:block;position:relative;overflow:hidden;aspect-ratio:4/5;background:#141722}
+.vidro picture,.vidro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vidro picture.entra{animation:entra 1.1s cubic-bezier(.16,.84,.32,1) both}
+@keyframes entra{from{opacity:0;transform:scale(1.045)}to{opacity:1;transform:none}}
+.vidro::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(108deg,transparent 38%,rgba(232,240,255,.34) 50%,transparent 62%);transform:translateX(-101%)}
+.quadro.troca .vidro::after{animation:luz 1.1s cubic-bezier(.4,.1,.2,1)}
+@keyframes luz{to{transform:translateX(101%)}}
 .base{flex:none;width:100%}
 h1{font-family:Unbounded,sans-serif;font-weight:700;line-height:1.05;font-size:clamp(30px,min(6vw,8.6vh),76px);margin-top:12px}
 .oficio{font-size:16px;color:var(--mudo);margin-top:8px}
@@ -47,11 +42,9 @@ h1{font-family:Unbounded,sans-serif;font-weight:700;line-height:1.05;font-size:c
 @media(max-width:560px){
   .hero{padding-bottom:16px}h1{font-size:clamp(25px,8.6vw,40px)}
   .oficio{font-size:14.5px}.oficio span{display:block}
-  .colecoes{gap:14px}.colecoes button{font-size:12px}
-  .unhas{gap:3cqw}.unha{height:min(84cqh,44cqw)}
   .hero .btn{flex:1;max-width:200px;padding:0 8px;font-size:14px}
 }
-@media(max-height:500px){.hero{min-height:360px;padding-bottom:8px}h1{font-size:26px;margin-top:2px}.oficio{display:none}.botoes{margin-top:8px}.colecoes button{padding:2px 0}.btn{min-height:40px}}
+@media(max-height:500px){.hero{min-height:360px;padding-bottom:8px}h1{font-size:26px;margin-top:2px}.oficio{display:none}.botoes{margin-top:8px}.btn{min-height:40px}}
 
 section{max-width:1180px;margin:0 auto;padding:clamp(72px,9vw,120px) 16px 0;text-align:center}
 h2{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(24px,3.8vw,42px);line-height:1.1;text-wrap:balance}
@@ -143,11 +136,10 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
 @media (max-width:900px){body::after{opacity:.06}}
 @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
 
-@media(prefers-reduced-motion:reduce){.lampada,.unha b::after{animation:none}.unha img.nova{animation:none;clip-path:none}}
-/* retrato: as quatro unhas viram 2x2, grandes */
-.unhas{inset:11% 0 0}
-.unha{height:min(82cqh,44cqw,540px)}
-@container (max-aspect-ratio:4/5){
-  .unhas{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;align-content:center;gap:2.5cqh 12cqw;inset:8% 0 0}
-  .unha,.unha:nth-child(2),.unha:nth-child(3){height:min(41cqh,70cqw);transform:none}
+@media(prefers-reduced-motion:reduce){.quadro,.vidro picture.entra,.quadro.troca .vidro::after{animation:none}}
+
+/* celular em pé: um quadro grande, que passa por todas as fotos */
+@media(max-width:900px) and (orientation:portrait){
+  button.mold.quadro.lado{display:none}
+  button.mold.quadro.meio{width:min(calc((100cqh - 14px) * .8),100cqw)}
 }

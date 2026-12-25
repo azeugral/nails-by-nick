@@ -6,39 +6,35 @@ var topo=$('.topo');
 function rolou(){topo.classList.toggle('rolou',scrollY>innerHeight*.6)}
 addEventListener('scroll',rolou,{passive:true});rolou();
 
-/* hero: cada unha é repintada com o conjunto seguinte */
-var CJ=['jack','gotico','vinho','sukuna'],palco=$('#unhas'),botoes=$$('#colecoes button'),atual=0,tm=0,visivel=true,pedido=0;
-var unhas=[0,1,2,3].map(function(i){
-  var d=document.createElement('div');d.className='unha';d.style.setProperty('--i',i);
-  d.innerHTML='<i></i>';palco.appendChild(d);return d;
-});
-function src(c,i){return 'img/n/'+CJ[c]+(i+1)+'.webp'}
-function carrega(c){return Promise.all([0,1,2,3].map(function(i){var m=new Image();m.src=src(c,i);return m.decode().catch(function(){})}))}
-function pinta(c,atraso){
-  var vez=++pedido;clearTimeout(tm);
-  botoes.forEach(function(b,k){b.classList.toggle('on',k===c)});
-  carrega(c).then(function(){
-    if(vez!==pedido)return;atual=c;
-    unhas.forEach(function(u,i){
-      var s=src(c,i);
-      u.style.setProperty('--d',atraso+'s');
-      var img=document.createElement('img');img.alt='';img.src=s;img.className='nova';
-      var br=document.createElement('b');br.style.setProperty('--m','url(../'+s+')');br.style.setProperty('--m','url("'+new URL(s,location.href).href+'")');
-      var velho=u.querySelector('b');if(velho)velho.remove();
-      u.appendChild(img);u.appendChild(br);
-      u.querySelector('i').style.setProperty('--m','url("'+new URL(s,location.href).href+'")');
-      img.addEventListener('animationend',function(){
-        $$('#unhas .unha:nth-child('+(i+1)+') img').forEach(function(o){if(o!==img&&o.compareDocumentPosition(img)&4)o.remove()});
-      });
-    });
-    agenda();
-  });
+/* hero: cada quadro tem a sua fila; no celular em pé o do meio passa por todas */
+var FILAS={
+  e:[['e1','Jack e Sally'],['e2','Morango, mirtilo e flores'],['e3','Aquarela vinho com cromado']],
+  c:[['c1','Relíquias góticas'],['c2','Sukuna, de Jujutsu Kaisen'],['c3','Ankh e estrelas douradas']],
+  d:[['d1','Magnético cereja'],['d2','Ghostface e respingos'],['d3','Francesinha vermelha com filete dourado']]
+};
+var TODAS=[];[0,1,2].forEach(function(i){['c','e','d'].forEach(function(k){TODAS.push(FILAS[k][i])})});
+var palco=$('#palco'),quadros=$$('.quadro'),estreito=matchMedia('(max-width:900px) and (orientation:portrait)'),passo=0,tm=0,visivel=true;
+function troca(q,foto,atraso){
+  var img=new Image();img.src='img/h/'+foto[0]+(innerWidth<=700?'m':'')+'.webp';
+  img.decode().then(function(){
+    setTimeout(function(){
+      var vidro=q.querySelector('.vidro'),p=document.createElement('picture');p.className='entra';img.alt=foto[1];p.appendChild(img);vidro.appendChild(p);
+      q.dataset.g='img/h/'+foto[0]+'.webp';q.dataset.t=foto[1];q.setAttribute('aria-label','Ampliar: '+foto[1]);
+      q.classList.remove('troca');void q.offsetWidth;q.classList.add('troca');
+      p.addEventListener('animationend',function(){while(p.parentNode&&vidro.firstElementChild!==p)vidro.firstElementChild.remove()});
+    },atraso);
+  }).catch(function(){});
 }
-function agenda(){clearTimeout(tm);if(!calmo&&visivel&&!document.hidden)tm=setTimeout(function(){pinta((atual+1)%CJ.length,0)},4600)}
-botoes.forEach(function(b,k){b.addEventListener('click',function(){pinta(k,0)})});
+function avanca(){
+  passo++;
+  if(estreito.matches)troca(quadros[1],TODAS[passo%TODAS.length],0);
+  else quadros.forEach(function(q,i){troca(q,FILAS[q.dataset.k][passo%3],i*220)});
+  agenda();
+}
+function agenda(){clearTimeout(tm);if(!calmo&&visivel&&!document.hidden&&!$('#luz').open)tm=setTimeout(avanca,estreito.matches?3600:4600)}
 document.addEventListener('visibilitychange',agenda);
 new IntersectionObserver(function(es){visivel=es[0].isIntersecting;agenda()}).observe(palco);
-pinta(0,.45);
+$('#luz').addEventListener('close',agenda);
 
 /* filtros e "Ver mais" */
 var obras=$$('.obra'),mais=$('#mais'),filtro='todos',limite=24;
@@ -56,7 +52,7 @@ mostra();
 /* foto ampliada */
 var luz=$('#luz'),peca='';
 $$('button.mold').forEach(function(b){b.addEventListener('click',function(){
-  peca=b.dataset.t;$('#luzimg').src=b.dataset.g;$('#luzimg').alt=peca;$('#luzt').textContent=peca;luz.showModal();
+  clearTimeout(tm);peca=b.dataset.t;$('#luzimg').src=b.dataset.g;$('#luzimg').alt=peca;$('#luzt').textContent=peca;luz.showModal();
 })});
 $('#fecha').addEventListener('click',function(){luz.close()});
 luz.addEventListener('click',function(e){if(e.target===luz)luz.close()});
